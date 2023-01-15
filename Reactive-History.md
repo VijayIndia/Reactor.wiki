@@ -5,7 +5,8 @@
 ||||
 |Fourth Generation|Reactor|Directly interacts with Java Functional API,Completable Future,Stream| 
 
-Its similar to Event Driven Programming , but not exactly the same as Event Driven Programming.
+a)Its similar to Event Driven Programming , but not exactly the same as Event Driven Programming.
+b)Reactive is more like Publisher-Subscriber or Source-Sink model
 
 Need  for Reactive Programming : <br>
  
@@ -39,4 +40,8 @@ Iterator and Observer Pattern are just the opposite of each other . Here is how 
 
 <img width="526" alt="Screen Shot 2023-01-14 at 7 35 56 PM" src="https://user-images.githubusercontent.com/15185122/212505198-907840e5-67af-4354-915d-e8c9d1c691de.png">
 
- 
+|Commands|Usage|
+|--|--|
+|flux.toStream().toList()|Converting from Flux to Stream, so whole data will be available at a time|
+|||
+
