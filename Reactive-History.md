@@ -45,11 +45,13 @@ Iterator and Observer Pattern are just the opposite of each other . Here is how 
 
 |Mono or Flux|Usage|
 |--|--|
-|Mono|Asynchronous Events on 0 or 1 item|
-|Flux|Asynchronous Events on 0 .. n item|
+|Mono|Asynchronous Events on 0 or 1 item,<br> Eventhough it can return only 1 item ,that 1 item can be a collection as well|
+|Flux|Asynchronous Events on 0 .. n item <br> It can apply BackPressure|
 
 |Commands|Usage|
 |--|--|
 |flux.toStream().toList()|Converting from Flux to Stream, so whole data will be available at a time|
+|mono.block()|Getting Integer Variable from Mono(Avoid using block)|
+|mono.blockOptional()|Getting Optional Variable from Mono and retrieving integer from it(Avoid using block)|
 |||
 
