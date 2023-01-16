@@ -55,6 +55,8 @@ Iterator and Observer Pattern are just the opposite of each other . Here is how 
 |mono.block(Duration.ofSeconds(5))|Blocking the mono for 5 seconds , if not then throw IllegalStateException|
 |mono.blockOptional()|Getting Optional Variable from Mono and retrieving integer from it(Avoid using block)|
 |flux.take(3)|Similar to limit() operator in streams|
+|flux.log()|It logs inbetween the flux operation in progress|
+|flux.defaultIfEmpty(-1)|For empty flux returning -1|
 |flux.subscribe(s -> System.out.println(s), f -> System.out.println(f), () -> System.out.println("Complete"))|Passing Failure Event,Completion Event as part of regular subscribe|
 |Disposable fluxDisposableObj=flux.subscribe();<br> fluxDisposableObj.dispose();<br>|Deleting the Subscription|
 |class MySubscribe<T> extends BaseSubscriber<T>{<br>&nbsp;&nbsp;&nbsp;&nbsp;public void hookOnSubscribe(Subscription subscription){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s.o.p("Subscribed Happened");<br>&emsp;&emsp;request(1);//This is not a pull<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;public void hookOnNext(T value){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s.o.p(value.toString() + "received");<br>&emsp;&emsp;request(1);//This is not a pull<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>|request(1) is not a pull strategy,Its requesting push strategy to push only 'n' number of messages at a time<br>This MySubscribe class can be used to replace the lambdas we use inside subsribe();|
@@ -65,7 +67,6 @@ Inorder to get the final result , we will be blocking mono/flux and getting the 
 |----------------|---------------|
 |A dedicated thread will take care of each http request and will wait for callback from Mono|Handles request in a reactive way , No thread is created and Each request is associated with a Mono/flux in memory, once mono is fulfilled it returns the response back. A dedicated Memory will have http request and will wait for callback from Flux, no thread is waiting for callback response |
 |Thread is in blocked state|No Thread is involved for these requests|
-
 
 ```java
 Void func(){
