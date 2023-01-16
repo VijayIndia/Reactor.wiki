@@ -70,6 +70,19 @@ Iterator and Observer Pattern are just the opposite of each other . Here is how 
 |Disposable fluxDisposableObj=flux.subscribe();<br> fluxDisposableObj.dispose();<br>|Deleting the Subscription|
 |class MySubscribe<T> extends BaseSubscriber<T>{<br>&nbsp;&nbsp;&nbsp;&nbsp;public void hookOnSubscribe(Subscription subscription){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s.o.p("Subscribed Happened");<br>&emsp;&emsp;request(1);//This is not a pull<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;public void hookOnNext(T value){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s.o.p(value.toString() + "received");<br>&emsp;&emsp;request(1);//This is not a pull<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>|request(1) is not a pull strategy,Its requesting push strategy to push only 'n' number of messages at a time<br>This MySubscribe class can be used to replace the lambdas we use inside subsribe();|
 
+|Types of Schedulers|Usage|
+|--|--|
+|boundedElastic|Network/time-consuming calls|
+|parallel|CPU intensive tasks|
+|single|Single Dedicated thread for one-off tasks|
+|immediate|Current Thread|
+
+|Scheduler Operator|Usage|
+|---|--|
+|subscribeOn|Upstream|
+|publishOn|Downstream|
+
+
 Inorder to get the final result , we will be blocking mono/flux and getting the result.In that way, the person who made the request(i.e http request) will be returned with the Callback th   
 
 |Tomcat WebServer|Netty WebServer(Reactive Webserver)|
