@@ -43,15 +43,25 @@ Iterator and Observer Pattern are just the opposite of each other . Here is how 
 
 <img width="526" alt="Screen Shot 2023-01-14 at 7 35 56 PM" src="https://user-images.githubusercontent.com/15185122/212505198-907840e5-67af-4354-915d-e8c9d1c691de.png">
 
-|Mono or Flux|Usage|
-|--|--|
-|Mono|Asynchronous Events on 0 or 1 item,<br> Eventhough it can return only 1 item ,that 1 item can be a collection as well|
-|Flux|Asynchronous Events on 0 .. n item <br> It can apply BackPressure|
+|Mono or Flux|Usage|What it can send|
+|--|--|--|
+|Mono|Asynchronous Events on 0 or 1 item,<br> Eventhough it can return only 1 item ,that 1 item can be a collection as well|i)Event<br>ii)Complete Event(Terminal Event)<br>iii)Failure Event(Terminal Event)<br>|
+|Flux|Asynchronous Events on 0 .. n item <br> It can apply BackPressure|i)Event<br>ii)Complete Event(Terminal Event)<br>iii)Failure Event(Terminal Event)<br>|
 
 |Commands|Usage|
 |--|--|
 |flux.toStream().toList()|Converting from Flux to Stream, so whole data will be available at a time|
 |mono.block()|Getting Integer Variable from Mono(Avoid using block)|
+|mono.block(Duration.ofSeconds(5))|Blocking the mono for 5 seconds , if not then throw IllegalStateException|
 |mono.blockOptional()|Getting Optional Variable from Mono and retrieving integer from it(Avoid using block)|
-|||
+|flux.take(3)|Similar to limit() operator in streams|
+|flux.subscribe(s -> System.out.println(s), f -> System.out.println(f), () -> System.out.println("Complete"))|Passing Failure Event,Completion Event as part of regular subscribe|
+|Disposable fluxDisposableObj=flux.subscribe();<br> fluxDisposableObj.dispose();<br>|Deleting the Subscription|
+|class MySubscribe<T> extends BaseSubscriber<T>{<br>&nbsp;&nbsp;&nbsp;&nbsp;public void hookOnSubscribe(Subscription subscription){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s.o.p("Subscribed Happened");<br>&emsp;&emsp;request(1);//This is not a pull<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;public void hookOnNext(T value){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s.o.p(value.toString() + "received");<br>&emsp;&emsp;request(1);//This is not a pull<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>|request(1) is not a pull strategy,Its requesting push strategy to push only 'n' number of messages at a time<br>This MySubscribe class can be used to replace the lambdas we use inside subsribe();|
 
+Inorder to get the final result , we will be blocking mono/flux and getting the result.In that way, the person who made the request(i.e http request) will be returned with the Callback th   
+
+|Tomcat WebServer|Netty WebServer(Reactive Webserver)|
+|----------------|---------------|
+|A dedicated thread will take care of each http request and will wait for callback from Mono|Handles request in a reactive way , No thread is created and Each request is associated with a Mono/flux in memory, once mono is fulfilled it returns the response back. A dedicated Memory will have http request and will wait for callback from Flux, no thread is waiting for callback response |
+|Thread is in blocked state|No Thread is involved for these requests|
