@@ -58,6 +58,10 @@ Iterator and Observer Pattern are just the opposite of each other . Here is how 
 |flux.log()|It logs inbetween the flux operation in progress|
 |flux.distinctUntilChanged()|Restrict only consecutive elements|
 |flux.defaultIfEmpty(-1)|For empty flux returning -1|
+|flux.doOnError(e->sout(e.getMessage()))|It prints the custom Error Msg ,for sending error metrics and flux will stop with real Exception|
+|flux.onErrorContinue((e,item)->sout("Error:"+e.getMessage()+item)|Continue even when an error happens(consumer is ok to continue even after error happens)|
+|flux.onErrorResume(e->Flux.just(-1,-2))|When Error happens fallback to someother elements|
+|flux.doFinally(signalType ->{<br> &emsp;if(signalType == SignalType.ON_COMPLETE){<br> &emsp;&emsp;sout("Done!!!");<br> &emsp;} else if(signalType == SignalType.ON_ERROR) {<br> &emsp;&emsp;sout("Error");<br>&emsp;}<br>}|To print at the end whether flux has completed successfully or not|
 |flux.subscribe(s -> System.out.println(s), f -> System.out.println(f), () -> System.out.println("Complete"))|Passing Failure Event,Completion Event as part of regular subscribe|
 |Disposable fluxDisposableObj=flux.subscribe();<br> fluxDisposableObj.dispose();<br>|Deleting the Subscription|
 |class MySubscribe<T> extends BaseSubscriber<T>{<br>&nbsp;&nbsp;&nbsp;&nbsp;public void hookOnSubscribe(Subscription subscription){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s.o.p("Subscribed Happened");<br>&emsp;&emsp;request(1);//This is not a pull<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;public void hookOnNext(T value){<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;s.o.p(value.toString() + "received");<br>&emsp;&emsp;request(1);//This is not a pull<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>|request(1) is not a pull strategy,Its requesting push strategy to push only 'n' number of messages at a time<br>This MySubscribe class can be used to replace the lambdas we use inside subsribe();|
