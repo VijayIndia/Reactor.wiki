@@ -58,6 +58,10 @@ Iterator and Observer Pattern are just the opposite of each other . Here is how 
 |flux.log()|It logs inbetween the flux operation in progress|
 |flux.distinctUntilChanged()|Restrict only consecutive elements|
 |flux.defaultIfEmpty(-1)|For empty flux returning -1|
+|flux.count().subscribe(e->sout(e))|Prints the count of flux after last element is received|
+|flux.collectList().subscribe()|Collecting all elements of flux as list and print it|
+|flux.buffer(2)|Concat 2 flux elements and then only emit<br> Ex: flux.buffer(2).map(list->list.get(0)+list.get(1)).subscribe(e->sout(e)) |
+|flux1.zip(flux2)|Combining flux1 & flux2 and waiting until both are complete|
 |flux.doOnError(e->sout(e.getMessage()))|It prints the custom Error Msg ,for sending error metrics and flux will stop with real Exception|
 |flux.onErrorContinue((e,item)->sout("Error:"+e.getMessage()+item)|Continue even when an error happens(consumer is ok to continue even after error happens)|
 |flux.onErrorResume(e->Flux.just(-1,-2))|When Error happens fallback to someother elements|
