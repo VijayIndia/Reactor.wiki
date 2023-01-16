@@ -56,6 +56,7 @@ Iterator and Observer Pattern are just the opposite of each other . Here is how 
 |mono.blockOptional()|Getting Optional Variable from Mono and retrieving integer from it(Avoid using block)|
 |flux.take(3)|Similar to limit() operator in streams|
 |flux.log()|It logs inbetween the flux operation in progress|
+|flux.distinctUntilChanged()|Restrict only consecutive elements|
 |flux.defaultIfEmpty(-1)|For empty flux returning -1|
 |flux.subscribe(s -> System.out.println(s), f -> System.out.println(f), () -> System.out.println("Complete"))|Passing Failure Event,Completion Event as part of regular subscribe|
 |Disposable fluxDisposableObj=flux.subscribe();<br> fluxDisposableObj.dispose();<br>|Deleting the Subscription|
@@ -68,6 +69,7 @@ Inorder to get the final result , we will be blocking mono/flux and getting the 
 |A dedicated thread will take care of each http request and will wait for callback from Mono|Handles request in a reactive way , No thread is created and Each request is associated with a Mono/flux in memory, once mono is fulfilled it returns the response back. A dedicated Memory will have http request and will wait for callback from Flux, no thread is waiting for callback response |
 |Thread is in blocked state|No Thread is involved for these requests|
 
+**Reference for adding Code:** <br>
 ```java
 Void func(){
 	sout(“hello”);
