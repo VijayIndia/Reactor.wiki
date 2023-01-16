@@ -65,3 +65,10 @@ Inorder to get the final result , we will be blocking mono/flux and getting the 
 |----------------|---------------|
 |A dedicated thread will take care of each http request and will wait for callback from Mono|Handles request in a reactive way , No thread is created and Each request is associated with a Mono/flux in memory, once mono is fulfilled it returns the response back. A dedicated Memory will have http request and will wait for callback from Flux, no thread is waiting for callback response |
 |Thread is in blocked state|No Thread is involved for these requests|
+
+
+```java
+Void func(){
+	sout(“hello”);
+}
+```
