@@ -103,3 +103,4 @@ Creating Mono|mono.fromsupplier<br>
 Converting Mono|flatMap<br>map<br>
 Consuming Mono Asynchronously|.subscribe()<br>toFuture()<br>
 Consuming from Future|future.thenApply()<br>future.thenAccept()<br>
+As reactive doesn't support null values ,we needed to use optional and it helps to identify whether the value is empty|Mono<Optional<String>> mono = Mono.just(Optional.empty());<br>
