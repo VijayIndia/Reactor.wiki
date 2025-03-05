@@ -96,3 +96,10 @@ Void func(){
 	sout(“hello”);
 }
 ```
+
+Mono Operations| Explanation
+--|--
+Creating Mono|mono.fromsupplier<br>
+Converting Mono|flatMap<br>map<br>
+Consuming Mono Asynchronously|.subscribe()<br>toFuture()<br>
+Consuming from Future|future.thenApply()<br>future.thenAccept()<br>
